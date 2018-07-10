@@ -1,4 +1,5 @@
-# Automatically Generated Snippet Documentation
+## Automatically Generated Snippet Documentation
+
 ##### prefix: ```Automated Setup```
 ```js
 import Amplify, { Analytics } from 'aws-amplify';
