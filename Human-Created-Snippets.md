@@ -21,46 +21,33 @@
 ##### prefix: ```Analytics.configure```
 ##### body:
 ```js
-Analytics.configure({
-    // OPTIONAL - disable Analytics if true
-    disabled: false,
-    // OPTIONAL - Allow recording session events. Default is true.
-    autoSessionRecord: true,
+import awsmobile from './aws-exports';
+let awsmobileMandatorySignIn = awsmobile.aws_mandatory_sign_in == "enable" ? true : false;
 
-    AWSPinpoint: {
-        // OPTIONAL -  Amazon Pinpoint App Client ID
-        appId: 'XXXXXXXXXXabcdefghij1234567890ab',
-        // OPTIONAL -  Amazon service region
-        region: 'XX-XXXX-X',
-        // OPTIONAL -  Customized endpoint
-        endpointId: 'XXXXXXXXXXXX',
-        // OPTIONAL - client context
-        clientContext: {
-            clientId: 'xxxxx',
-            appTitle: 'xxxxx',
-            appVersionName: 'xxxxx',
-            appVersionCode: 'xxxxx',
-            appPackageName: 'xxxxx',
-            platform: 'xxxxx',
-            platformVersion: 'xxxxx',
-            model: 'xxxxx',
-            make: 'xxxxx',
-            locale: 'xxxxx',
-        },
 
-        // Buffer settings used for reporting analytics events.
-
-        // OPTIONAL - The buffer size for events in number of items.
-        bufferSize: 1000,
-
-        // OPTIONAL - The interval in milliseconds to perform a buffer check and flush if necessary.
-        flushInterval: 5000, // 5s
-
-        // OPTIONAL - The number of events to be deleted from the buffer when flushed.
-        flushSize: 100,
-
-        // OPTIONAL - The limit for failed recording retries.
-        resendLimit: 5
+Amplify.configure({
+    Auth: {
+        // REQUIRED - Amazon Cognito Identity Pool ID,
+        identityPoolId: awsmobile.aws_cognito_identity_pool_id,
+        // REQUIRED - Amazon Cognito Region
+        region: awsmobile.aws_cognito_region,
+        // OPTIONAL - Amazon Cognito User Pool ID
+        userPoolId: awsmobile.aws_user_pools_id,
+        // OPTIONAL - Amazon Cognito Web Client ID (26-char alphanumeric string)
+        userPoolWebClientId: awsmobile.aws_user_pools_web_client_id,
+        // OPTIONAL - Enforce user authentication prior to accessing AWS resources or not
+        mandatorySignIn: awsmobileMandatorySignIn,
+        // OPTIONAL - Configuration for cookie storage
+        cookieStorage: {
+            // REQUIRED - Cookie domain (only required if cookieStorage is provided)
+            domain: '.yourdomain.com',
+            // OPTIONAL - Cookie path
+            path: '/',
+            // OPTIONAL - Cookie expiration in days
+            expires: 365,
+            // OPTIONAL - Cookie secure flag
+            secure: true
+        }
     }
 });
 ```
